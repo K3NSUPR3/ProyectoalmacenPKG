@@ -1,0 +1,6 @@
+{
+  "titulo": "10 · Números primos hasta 50",
+  "descripcion": "Prueba de divisibilidad con cota d*d <= num, bandera esPrimo y anidación [a], [b] y [c].",
+  "categoria": "válido",
+  "contenido": "lote num = 2:\nlote d = 2:\nlote esPrimo = 1:\nlote resto = 0:\n\netiquetadora(\"Numeros primos hasta 50:\"):\nauto [a][num = 2 🐟 num <= 50 🐟 num++][1]{\n    d = 2:\n    esPrimo = 1:\n    auto [b][d++ 🐟 d * d <= num 🐟][1]{\n        resto = num - (num / d) * d:\n        ibox [c](resto == 0)[1]{\n            esPrimo = 0:\n        }\n    }\n    ibox [b](esPrimo == 1)[1]{\n        etiquetadora(num):\n    }\n}\n"
+}

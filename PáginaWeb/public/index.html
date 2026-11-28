@@ -244,6 +244,127 @@ auto [a][i++ 🐟 i &lt;= 3 🐟][1]{
           </div>
         </div>
       </div>
+
+      <!-- Retos avanzados de matemáticas -->
+      <div class="tutorial-grid" id="retos-avanzados">
+        <details class="card">
+          <summary>07 · Triángulo de Pascal hasta n</summary>
+          <p>Coeficientes binomiales por recurrencia multiplicativa: ciclos anidados, reinicio de contadores y concatenación de texto.</p>
+          <pre><code>lote n = 8:
+ lote fila = 1:
+ lote k = 1:
+ lote j = 1:
+ lote coef = 1:
+ etiqueta espacio = "":
+ etiqueta filaTexto = "":
+
+ auto [a][fila++ 🐟 fila &lt;= n 🐟][1]{
+     espacio = "":
+     j = 1:
+     auto [b][j++ 🐟 j &lt;= n - fila 🐟][1]{
+         espacio = espacio + " ":
+     }
+     filaTexto = espacio + "1":
+     coef = 1:
+     k = 1:
+     auto [b][k++ 🐟 k &lt;= fila - 1 🐟][1]{
+         coef = coef * (fila - k + 1) / k:
+         filaTexto = filaTexto + " " + coef:
+     }
+     etiquetadora(filaTexto):
+     j = 1:
+     k = 1:
+ }</code></pre>
+          <div class="hero-actions">
+            <button type="button" class="btn small" data-example="07-pascal">▶ Probar en el editor</button>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>08 · Factorial y suma de dígitos</summary>
+          <p>Calcula 10! y extrae cada dígito sin operador módulo, usando potencias de diez y división entera.</p>
+          <pre><code>lote n = 10:
+ lote fact = 1:
+ lote i = 1:
+ lote potencia = 1:
+ lote digito = 0:
+ lote sumaDigitos = 0:
+
+ auto [a][i++ 🐟 i &lt;= n 🐟][1]{
+     fact = fact * i:
+ }
+ etiquetadora("Factorial de " + n + " = " + fact):
+
+ auto [a][potencia = 1 🐟 potencia &lt;= fact 🐟][1]{
+     digito = fact / potencia - (fact / (potencia * 10)) * 10:
+     sumaDigitos = sumaDigitos + digito:
+     potencia = potencia * 10:
+ }
+ etiquetadora("Suma de digitos = " + sumaDigitos):</code></pre>
+          <div class="hero-actions">
+            <button type="button" class="btn small" data-example="08-factorial">▶ Probar en el editor</button>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>09 · Serie de Leibniz para π</summary>
+          <p>Suma alterna de fracciones impares con <code>prom</code>, bandera de signo y división real forzada con <code>1.0</code>.</p>
+          <pre><code>lote n = 12:
+ lote k = 1:
+ lote den = 1:
+ prom suma = 0.0:
+ prom termino = 0.0:
+ prom pi = 0.0:
+ lote signo = 1:
+
+ auto [a][k++ 🐟 k &lt;= n 🐟][1]{
+     termino = 1.0 / den:
+     ibox [b](signo == 0)[1]{
+         termino = 0 - termino:
+     }
+     suma = suma + termino:
+     etiquetadora("k=" + k + " termino=" + termino + " suma=" + suma):
+     den = den + 2:
+     ibox [b](signo == 0)[1]{
+         signo = 1:
+     } ebox [b][1]{
+         signo = 0:
+     }
+ }
+ pi = 4 * suma:
+ etiquetadora("Aproximacion de pi con " + n + " terminos = " + pi):</code></pre>
+          <div class="hero-actions">
+            <button type="button" class="btn small" data-example="09-serie-pi">▶ Probar en el editor</button>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>10 · Números primos hasta 50</summary>
+          <p>Prueba de divisibilidad con cota <code>d * d &lt;= num</code>, bandera <code>esPrimo</code> y anidación <code>[a]</code>, <code>[b]</code> y <code>[c]</code>.</p>
+          <pre><code>lote num = 2:
+ lote d = 2:
+ lote esPrimo = 1:
+ lote resto = 0:
+
+ etiquetadora("Numeros primos hasta 50:"):
+ auto [a][num = 2 🐟 num &lt;= 50 🐟 num++][1]{
+     d = 2:
+     esPrimo = 1:
+     auto [b][d++ 🐟 d * d &lt;= num 🐟][1]{
+         resto = num - (num / d) * d:
+         ibox [c](resto == 0)[1]{
+             esPrimo = 0:
+         }
+     }
+     ibox [b](esPrimo == 1)[1]{
+         etiquetadora(num):
+     }
+ }</code></pre>
+          <div class="hero-actions">
+            <button type="button" class="btn small" data-example="10-primos">▶ Probar en el editor</button>
+          </div>
+        </details>
+      </div>
     </section>
     <!--fin tuto pepe-->
    

@@ -1,0 +1,6 @@
+{
+  "titulo": "08 · Factorial y suma de dígitos",
+  "descripcion": "Factorial de 10 y extracción de dígitos sin operador módulo, usando potencias de diez.",
+  "categoria": "válido",
+  "contenido": "lote n = 10:\nlote fact = 1:\nlote i = 1:\nlote potencia = 1:\nlote digito = 0:\nlote sumaDigitos = 0:\n\nauto [a][i++ 🐟 i <= n 🐟][1]{\n    fact = fact * i:\n}\netiquetadora(\"Factorial de \" + n + \" = \" + fact):\n\nauto [a][potencia = 1 🐟 potencia <= fact 🐟][1]{\n    digito = fact / potencia - (fact / (potencia * 10)) * 10:\n    sumaDigitos = sumaDigitos + digito:\n    potencia = potencia * 10:\n}\netiquetadora(\"Suma de digitos = \" + sumaDigitos):\n"
+}

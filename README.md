@@ -40,7 +40,135 @@ La plataforma integra el intérprete original desarrollado en **Java + ANTLR4** 
 
 ---
 
-## 3. Tecnologías Utilizadas
+## 3. Referencia del Lenguaje StockScript
+
+### 3.1 Descripción general
+
+StockScript es un lenguaje de programación diseñado específicamente para la automatización y control de tareas en un entorno de almacén o planta de producción. Su sintaxis es intuitiva y orientada a procesos industriales, utilizando terminología familiar como «lotes», «palancas» (interruptores), «etiquetas» y la «etiquetadora» para la salida de datos.
+
+El lenguaje se ejecuta mediante un analizador generado por ANTLR 4 y un Visitor personalizado (`LanguageCustomVisitor.java`) que controla tanto el flujo de ejecución como la semántica de los interruptores y la anidación.
+
+### 3.2 Características clave
+
+- **Tipado estático:** los tipos de datos se declaran antes de usarlos en una lectura; una asignación a un identificador nuevo infiere su tipo.
+- **Control de flujo industrial:** estructuras `ibox`, `eibox`/`iebox` y `ebox`.
+- **Ciclos autonómicos:** estructura `auto` con control de anidación por niveles jerárquicos (`[a]` ... `[z]`).
+- **Salida integrada:** la instrucción `etiquetadora(valor)` imprime en consola.
+- **Depuración visual:** el sistema imprime el estado de memoria y las operaciones paso a paso en la consola.
+
+### 3.3 Tipos de datos
+
+| Tipo | Uso | Ejemplo |
+| --- | --- | --- |
+| `lote` | Números enteros (cantidad de productos) | `50` |
+| `prom` | Números decimales (peso, precio) | `12.5` |
+| `palanca` | Valores booleanos | `true`, `false`, `right`, `left` |
+| `etiqueta` | Cadenas de texto entre comillas dobles | `"Stock Crítico"` |
+| `mini` | Caracteres individuales entre comillas simples | `'A'` |
+
+### 3.4 Sintaxis y estructuras
+
+#### 3.4.1 Terminador de sentencia
+
+Las sentencias simples (declaración, asignación e impresión) terminan con dos puntos `:`. Los bloques de control terminan con `}` y el incremento se escribe sin terminador.
+
+#### 3.4.2 Declaración
+
+Sintaxis: `[tipo] [identificador] = [valor]:`
+
+```text
+lote stockMinimo = 50:
+```
+
+#### 3.4.3 Asignación
+
+Sintaxis: `[identificador] = [valor]:`
+
+```text
+stockMinimo = 100:
+```
+
+#### 3.4.4 Incremento
+
+Sintaxis: `[identificador]++`
+
+```text
+stockMinimo++
+```
+
+#### 3.4.5 Impresión / salida
+
+Sintaxis: `etiquetadora([expresion]):`
+
+```text
+etiquetadora(stockMinimo):
+```
+
+### 3.5 Estructuras de control: condicionales
+
+El sistema de condicionales utiliza `ibox` (equivalente a `if`), `eibox` o su alias `iebox` (equivalente a `else if`) y `ebox` (equivalente a `else`). Lo más distintivo de StockScript es el **interruptor de control** entre corchetes, justo después de la condición:
+
+- `[1]`: activa el bloque y evalúa la condición; si es verdadera, ejecuta el bloque.
+- `[0]`: desactiva el bloque y lo trata como un comentario; omite por completo la evaluación y la ejecución.
+
+Ejemplo:
+
+```text
+lote stock = 50:
+ibox [a](stock > 60)[1]{
+    etiquetadora("Stock optimo"):
+} eibox [a](stock > 40)[1]{
+    etiquetadora("Stock por debajo de 60 pero sobre 40"):
+} ebox [a][1]{
+    etiquetadora("Stock por debajo de 40"):
+}
+```
+
+El nivel `[a]` indicado en cada bloque controla la anidación: los bloques internos deben usar el nivel siguiente (`[b]`, `[c]`, ...). Esta validación se comparte con los ciclos `auto`.
+
+### 3.6 Estructuras de control: ciclos `auto`
+
+Sintaxis: `auto [nivel][inicialización 🐟 condición 🐟 paso][interruptor]{ ... }`
+
+- `[nivel]`: marcador jerárquico obligatorio, desde `[a]` hasta `[z]` (máximo 26 niveles). El primer bloque anidado debe ser `[a]`; dentro de él se espera `[b]`, y así sucesivamente. Usar `[b]` en la raíz o repetir `[a]` dentro de `[a]` produce un error semántico de anidación.
+- `🐟` (`ALMACENADOR`): separador temático entre las tres partes de la cabecera; delimita la inicialización, la condición y el paso. No tiene efecto en tiempo de ejecución.
+- `inicialización`: una expresión, por ejemplo `i = 1` o `i++`.
+- `condición`: una comparación, por ejemplo `i <= 3`. Si se omite, se considera `true`.
+- `paso`: únicamente la forma `[identificador]++`, por ejemplo `i++`. Si se omite, se reutiliza el incremento de la inicialización.
+- `[interruptor]`: `[1]` ejecuta el ciclo; `[0]` valida la estructura pero omite el cuerpo.
+
+Ejemplo válido con un ciclo `[a]` y otro `[b]` anidado:
+
+```text
+lote i = 1:
+lote j = 1:
+lote conteoLotes = 0:
+
+// Ciclo nivel [a] (externo) con ciclo nivel [b] (anidado)
+auto [a][i++ 🐟 i <= 3 🐟][1]{
+    etiquetadora("Procesando pasillo"):
+    etiquetadora(i):
+
+    auto [b][j++ 🐟 j <= 2 🐟][1]{
+        conteoLotes++
+        etiquetadora(conteoLotes):
+    }
+}
+```
+
+Ejemplo inválido (el nivel esperado en la raíz es `[a]`):
+
+```text
+lote i = 1:
+
+auto [b][i++ 🐟 i <= 3 🐟][1]{
+    etiquetadora(i):
+}
+```
+
+---
+
+## 4. Tecnologías Utilizadas
 
 - **Lenguaje e Intérprete (Backend):** Java (JDK), ANTLR 4.9.2 (`Language.g4` + `LanguageCustomVisitor.java`).
 - **Servidor HTTP / API Local:** Node.js (módulos nativos `http`, `fs`, `path`, `child_process`, sin dependencias externas de npm).
@@ -49,7 +177,7 @@ La plataforma integra el intérprete original desarrollado en **Java + ANTLR4** 
 
 ---
 
-## 4. Requisitos e Instalación Local
+## 5. Requisitos e Instalación Local
 
 ### Requisitos previos
 - **Java JDK** instalado y disponible en el `PATH` (`java` y `javac`).
@@ -70,7 +198,7 @@ Esto ejecuta `node scripts/build-java.js` (que compila los archivos Java y gener
 
 ---
 
-## 5. Modificaciones Técnicas Realizadas para Integrar el Backend
+## 6. Modificaciones Técnicas Realizadas para Integrar el Backend
 
 Respetando la restricción de **no reemplazar ni modificar la lógica original del intérprete** (`Language.g4` y `LanguageCustomVisitor.java`), únicamente se añadieron los siguientes componentes técnicos de integración:
 
@@ -86,7 +214,7 @@ Respetando la restricción de **no reemplazar ni modificar la lógica original d
 
 ---
 
-## 6. Casos de Prueba Incluidos
+## 7. Casos de Prueba Incluidos
 
 Dentro de `PáginaWeb/examples/` y la Academia Interactiva se incluyen casos válidos e inválidos para verificar todas las fases:
 
@@ -96,3 +224,10 @@ Dentro de `PáginaWeb/examples/` y la Academia Interactiva se incluyen casos vá
 4. **Error semántico de anidación (`04-error-anidacion.json`):** Detecta el uso inválido de `[b]` en la raíz (esperaba `[a]`).
 5. **Error de ejecución (`05-error-division.json`):** Detecta división entre cero en tiempo de ejecución.
 6. **Importación y exportación `.stoc`:** Carga de archivos locales desde el explorador y descarga conservando la extensión `.stoc`.
+7. **Programa inicial (`06-hola.json`):** Declaración y dos impresiones como punto de partida.
+8. **Triángulo de Pascal (`07-pascal.json`):** Coeficientes binomiales por recurrencia multiplicativa con ciclos anidados y concatenación de espacios.
+9. **Factorial y suma de dígitos (`08-factorial.json`):** Cálculo de `10!` y extracción de dígitos sin operador módulo.
+10. **Serie de Leibniz para π (`09-serie-pi.json`):** Serie alterna con `prom`, bandera de signo y división real forzada.
+11. **Números primos hasta 50 (`10-primos.json`):** Divisibilidad con cota `d * d <= num` y anidación `[a]`, `[b]` y `[c]`.
+
+Los cuatro retos avanzados (07-10) también se muestran al final del Módulo 2, con botones **"Probar en el editor"** que cargan y compilan el ejemplo directamente.

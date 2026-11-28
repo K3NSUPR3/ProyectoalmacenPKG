@@ -1,0 +1,6 @@
+{
+  "titulo": "09 · Serie de Leibniz para π",
+  "descripcion": "Aproximación de π con serie alterna de fracciones impares; división real y bandera de signo.",
+  "categoria": "válido",
+  "contenido": "lote n = 12:\nlote k = 1:\nlote den = 1:\nprom suma = 0.0:\nprom termino = 0.0:\nprom pi = 0.0:\nlote signo = 1:\n\nauto [a][k++ 🐟 k <= n 🐟][1]{\n    termino = 1.0 / den:\n    ibox [b](signo == 0)[1]{\n        termino = 0 - termino:\n    }\n    suma = suma + termino:\n    etiquetadora(\"k=\" + k + \" termino=\" + termino + \" suma=\" + suma):\n    den = den + 2:\n    ibox [b](signo == 0)[1]{\n        signo = 1:\n    } ebox [b][1]{\n        signo = 0:\n    }\n}\npi = 4 * suma:\netiquetadora(\"Aproximacion de pi con \" + n + \" terminos = \" + pi):\n"
+}
