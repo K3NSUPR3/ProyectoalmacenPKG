@@ -225,9 +225,9 @@ Dentro de `PáginaWeb/examples/` y la Academia Interactiva se incluyen casos vá
 5. **Error de ejecución (`05-error-division.json`):** Detecta división entre cero en tiempo de ejecución.
 6. **Importación y exportación `.stoc`:** Carga de archivos locales desde el explorador y descarga conservando la extensión `.stoc`.
 7. **Programa inicial (`06-hola.json`):** Declaración y dos impresiones como punto de partida.
-8. **Triángulo de Pascal (`07-pascal.json`):** Coeficientes binomiales por recurrencia multiplicativa con ciclos anidados y concatenación de espacios.
+8. **Triángulo de Pascal (`07-pascal.json`):** Coeficientes binomiales completos desde `(a+b)^0` hasta `(a+b)^n`, incluido `C(n,n) = 1`, con ciclos anidados y concatenación de espacios.
 9. **Factorial y suma de dígitos (`08-factorial.json`):** Cálculo de `10!` y extracción de dígitos sin operador módulo.
-10. **Serie de Leibniz para π (`09-serie-pi.json`):** Serie alterna con `prom`, bandera de signo y división real forzada.
-11. **Números primos hasta 50 (`10-primos.json`):** Divisibilidad con cota `d * d <= num` y anidación `[a]`, `[b]` y `[c]`.
+10. **Serie de Taylor para seno (`09-taylor-seno.json`):** Aproximación de `sin(x)` con términos alternos, recurrencia de factorial y potencias usando `prom`.
+11. **Números primos hasta un límite (`10-primos.json`):** Divisibilidad con cota `d * d <= num`, variable booleana `esPrimo` y anidación `[a]`, `[b]` y `[c]`.
 
 Los cuatro retos avanzados (07-10) también se muestran al final del Módulo 2, con botones **"Probar en el editor"** que cargan y compilan el ejemplo directamente.

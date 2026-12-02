@@ -1,6 +1,6 @@
 {
   "titulo": "07 · Triángulo de Pascal hasta n",
-  "descripcion": "Coeficientes binomiales por recurrencia multiplicativa con ciclos anidados y concatenación.",
+  "descripcion": "Coeficientes binomiales completos desde (a+b)^0 hasta (a+b)^n, con ciclos anidados y concatenación.",
   "categoria": "válido",
-  "contenido": "// Triangulo de Pascal hasta n\nlote n = 8:\nlote fila = 1:\nlote k = 1:\nlote j = 1:\nlote coef = 1:\netiqueta espacio = \"\":\netiqueta filaTexto = \"\":\n\nauto [a][fila++ 🐟 fila <= n 🐟][1]{\n    espacio = \"\":\n    j = 1:\n    auto [b][j++ 🐟 j <= n - fila 🐟][1]{\n        espacio = espacio + \" \":\n    }\n    filaTexto = espacio + \"1\":\n    coef = 1:\n    k = 1:\n    auto [b][k++ 🐟 k <= fila - 1 🐟][1]{\n        coef = coef * (fila - k + 1) / k:\n        filaTexto = filaTexto + \" \" + coef:\n    }\n    etiquetadora(filaTexto):\n    j = 1:\n    k = 1:\n}\n"
+  "contenido": "// Triangulo de Pascal hasta n\nlote n = 8:\nlote fila = 0:\nlote k = 1:\nlote j = 1:\nlote coef = 1:\netiqueta espacio = \"\":\netiqueta filaTexto = \"\":\n\nauto [a][fila++ 🐟 fila <= n 🐟][1]{\n    espacio = \"\":\n    j = 1:\n    auto [b][j++ 🐟 j <= n - fila 🐟][1]{\n        espacio = espacio + \" \":\n    }\n    filaTexto = espacio + \"1\":\n    coef = 1:\n    k = 1:\n    auto [b][k++ 🐟 k <= fila 🐟][1]{\n        coef = coef * (fila - k + 1) / k:\n        filaTexto = filaTexto + \" \" + coef:\n    }\n    etiquetadora(filaTexto):\n    j = 1:\n    k = 1:\n}\n"
 }

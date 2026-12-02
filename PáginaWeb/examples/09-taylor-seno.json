@@ -1,0 +1,6 @@
+{
+  "titulo": "09 · Serie de Taylor para seno",
+  "descripcion": "Aproximación de sin(x) con términos alternos, recurrencia de factorial y potencias usando prom; ciclos y actualización de denominadores.",
+  "categoria": "válido",
+  "contenido": "prom x = 1.5:\nlote n = 10:\nlote i = 1:\nlote d1 = 2:\nlote d2 = 3:\nprom termino = x:\nprom suma = termino:\nprom x2 = x * x:\n\netiquetadora(\"Aproximacion de sin(\" + x + \") con \" + n + \" terminos:\"):\nauto [a][i = 1 🐟 i < n 🐟 i++][1]{\n    termino = termino * (0 - x2) / (d1 * d2):\n    suma = suma + termino:\n    d1 = d1 + 2:\n    d2 = d2 + 2:\n    etiquetadora(\"i=\" + i + \" termino=\" + termino + \" suma=\" + suma):\n}\netiquetadora(\"sin(\" + x + \") ~= \" + suma):\n"
+}
