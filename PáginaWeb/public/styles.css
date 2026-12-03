@@ -121,7 +121,26 @@ pre code { background: transparent; color: var(--text); padding: 0; }
 
 .line-number.has-error::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--err); }
 
-#code { flex: 1; min-width: 0; border: 0; outline: 0; resize: none; background: transparent; color: var(--text); padding: 14px 16px; font-family: var(--mono); font-size: 14px; line-height: 21px; tab-size: 2; white-space: pre; overflow: auto; caret-color: var(--accent); }
+.code-area { position: relative; flex: 1; min-width: 0; }
+
+.highlight,
+#code { margin: 0; border: 0; padding: 14px 16px; font-family: var(--mono); font-size: 14px; line-height: 21px; tab-size: 2; white-space: pre; letter-spacing: normal; word-wrap: normal; }
+
+.highlight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: transparent; color: var(--text); }
+
+#code { position: absolute; inset: 0; width: 100%; height: 100%; outline: 0; resize: none; background: transparent; color: transparent; caret-color: var(--accent); overflow: auto; }
+
+.tok-keyword { color: var(--accent); font-weight: 700; }
+.tok-type { color: #0b5fa5; font-weight: 700; }
+.tok-print { color: var(--ok); font-weight: 600; }
+.tok-bool { color: var(--warn); font-weight: 600; }
+.tok-string { color: var(--ok); }
+.tok-char { color: var(--warn); }
+.tok-number { color: var(--err); }
+.tok-comment { color: var(--muted); font-style: italic; }
+.tok-operator { color: var(--muted); }
+.tok-punctuation { color: var(--muted); }
+.tok-fish { color: #b8860b; font-weight: 700; }
 
 #code::placeholder { color: #a67d8c; }
 

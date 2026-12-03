@@ -3,6 +3,8 @@ const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 
 const code = $('#code');
 const lineNumbers = $('#line-numbers');
+const highlightCode = $('#highlight-code');
+const highlightEl = $('#highlight');
 const statusEl = $('#status');
 const errorCount = $('#error-count');
 const fileSelect = $('#file-select');
@@ -24,6 +26,49 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
+}
+
+const TOKEN_CLASS = {
+  lote: 'tok-type', prom: 'tok-type', etiqueta: 'tok-type', mini: 'tok-type', palanca: 'tok-type',
+  ibox: 'tok-keyword', ebox: 'tok-keyword', eibox: 'tok-keyword', iebox: 'tok-keyword', auto: 'tok-keyword',
+  etiquetadora: 'tok-print',
+  right: 'tok-bool', left: 'tok-bool', true: 'tok-bool', false: 'tok-bool'
+};
+
+const TOKEN_PATTERN = /(\/\/[^\r\n]*)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])*')|(\d+\.\d+|\d+)|([A-Za-z_][A-Za-z0-9_]*)|(🐟)|(>=|<=|==|!=|\+\+|[+\-*/=<>])|([\[\](){}:])/g;
+
+function highlightStockscript(source) {
+  let result = '';
+  let lastIndex = 0;
+  let match;
+  TOKEN_PATTERN.lastIndex = 0;
+  while ((match = TOKEN_PATTERN.exec(source)) !== null) {
+    if (match.index > lastIndex) {
+      result += escapeHtml(source.slice(lastIndex, match.index));
+    }
+    const text = match[0];
+    let className = '';
+    if (match[1]) className = 'tok-comment';
+    else if (match[2]) className = 'tok-string';
+    else if (match[3]) className = 'tok-char';
+    else if (match[4]) className = 'tok-number';
+    else if (match[5]) className = TOKEN_CLASS[text] || '';
+    else if (match[6]) className = 'tok-fish';
+    else if (match[7]) className = 'tok-operator';
+    else if (match[8]) className = 'tok-punctuation';
+    const escaped = escapeHtml(text);
+    result += className ? `<span class="${className}">${escaped}</span>` : escaped;
+    lastIndex = match.index + text.length;
+  }
+  result += escapeHtml(source.slice(lastIndex));
+  return result;
+}
+
+function renderHighlight() {
+  if (!highlightCode || !highlightEl) return;
+  highlightCode.innerHTML = highlightStockscript(code.value) + '\n';
+  highlightEl.scrollTop = code.scrollTop;
+  highlightEl.scrollLeft = code.scrollLeft;
 }
 
 function setStatus(text, kind) {
@@ -56,6 +101,7 @@ function updateLineNumbers() {
   ).join('');
   applyErrorMarkers();
   lineNumbers.scrollTop = code.scrollTop;
+  renderHighlight();
 }
 
 function applyErrorMarkers() {
@@ -194,7 +240,11 @@ code.addEventListener('input', () => {
 });
 code.addEventListener('click', updateCursor);
 code.addEventListener('keyup', updateCursor);
-code.addEventListener('scroll', () => { lineNumbers.scrollTop = code.scrollTop; });
+code.addEventListener('scroll', () => {
+  lineNumbers.scrollTop = code.scrollTop;
+  highlightEl.scrollTop = code.scrollTop;
+  highlightEl.scrollLeft = code.scrollLeft;
+});
 code.addEventListener('keydown', (event) => {
   if (event.key !== 'Tab') return;
   event.preventDefault();
